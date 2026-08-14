@@ -1,0 +1,67 @@
+package ${package.Controller};
+
+import com.cjmall.common.utils.PageUtil;
+import com.cjmall.common.rest.R;
+import ${package.Entity}.${entity};
+import ${package.Service}.${table.serviceName};
+import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * @description $!{table.comment}
+ * @author ${author}
+ * @since ${date}
+ */
+#set($entityName = ${entity.substring(0,1).toLowerCase()}+${entity.substring(1)})
+@RestController
+@RequestMapping("${package.ModuleName}/${entityName}")
+public class ${table.controllerName} {
+    @Resource
+    private ${table.serviceName} ${entityName}Service;
+
+    /**
+     * 列表
+     */
+    @RequestMapping("/list")
+    public R list(@RequestParam Map<String, Object> params){
+        PageUtil page = ${entityName}Service.queryPage(params);
+        return R.ok().put("page", page);
+    }
+
+    /**
+     * 信息
+     */
+    @RequestMapping("/info/{${entityName}Id}")
+    public R info(@PathVariable("${entityName}Id") Long ${entityName}Id){
+        ${entity} ${entityName} = ${entityName}Service.getById(${entityName}Id);
+        return R.ok().put("${entityName}", ${entityName});
+    }
+
+    /**
+     * 保存
+     */
+    @RequestMapping("/save")
+    public R save(@RequestBody ${entity} ${entityName}){
+        ${entityName}Service.save(${entityName});
+        return R.ok();
+    }
+
+    /**
+     * 修改
+     */
+    @RequestMapping("/update")
+    public R update(@RequestBody ${entity} ${entityName}){
+        ${entityName}Service.updateById(${entityName});
+        return R.ok();
+    }
+
+    /**
+     * 删除
+     */
+    @RequestMapping("/delete")
+    public R delete(@RequestBody Long[] ${entityName}Ids){
+        ${entityName}Service.removeByIds(Arrays.asList(${entityName}Ids));
+        return R.ok();
+    }
+
+}

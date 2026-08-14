@@ -1,0 +1,29 @@
+package ${package.ServiceImpl};
+
+import ${superServiceImplClassPackage};
+import com.cjmall.common.utils.PageUtil;
+import com.cjmall.common.rest.Query;
+import ${package.Entity}.${entity};
+import ${package.Mapper}.${table.mapperName};
+import ${package.Service}.${table.serviceName};
+import org.springframework.stereotype.Service;
+
+/**
+ * @description $!{table.comment}
+ * @author ${author}
+ * @since ${date}
+ */
+#set($entityName = ${entity.substring(0,1).toLowerCase()}+${entity.substring(1)})
+@Service
+public class ${table.serviceImplName} extends ${superServiceImplClass}<${table.mapperName}, ${entity}> implements ${table.serviceName} {
+
+    @Override
+    public PageUtil queryPage(Map<String, Object> params) {
+        IPage<${entity}> page = this.page(
+                new Query<${entity}>().getPage(params),
+                new QueryWrapper<${entity}>()
+        );
+        return new PageUtil(page);
+    }
+
+}

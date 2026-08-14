@@ -1,0 +1,128 @@
+server:
+  port: 88
+
+spring:
+  application:
+    name: gulimall-gateway
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      server-addr: 123.60.104.131:8848
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        file-extension: yml
+        namespace: ${spring.profiles.active}
+        shared-configs[0]:
+          data-id: log4j2.yml
+          refresh: true
+        extension-configs:
+          - data-id: gateway.yml
+            group: GATEWAY_GROUP
+            refresh: true
+          - data-id: redis.yml
+            refresh: true
+          - data-id: rabbitmq.yml
+            refresh: true
+          - data-id: mail.yml
+            refresh: true
+          - data-id: security.yml
+            group: GATEWAY_GROUP
+            refresh: true
+          - data-id: mysql.yml
+            group: ADMIN_GROUP
+            refresh: true
+
+
+#  mail:
+#    host: smtp.163.com
+#    username: 18062571682@163.com
+#    password: VYWXBFMRVUIBSOOD
+#  rabbitmq:
+#    addresses: 123.60.104.131
+#    username: admin
+#    password: admin
+#    virtual-host: /
+#  security:
+#    user:
+#      name: user
+#      password: 123456
+#      roles: admin
+#    jwt:
+#      key: asdfsadhnskne
+#      expire: 7
+
+#    gateway:
+#      routes:
+#        - id: baidu
+#          uri: https://blog.csdn.net
+#          predicates:
+#            - Path=/csdn
+#
+#        - id: coupon
+#          uri: lb://gulimall-coupon
+#          predicates:
+#            - Path=/api/coupon/**
+#          filters: # 配置路由过滤器，将当前请求/api/product/1 -> /product/1  路径重写的过滤器，在yml中$写为$\
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: member
+#          uri: lb://gulimall-member
+#          predicates:
+#            - Path=/api/member/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: order
+#          uri: lb://gulimall-order
+#          predicates:
+#            - Path=/api/order/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: admin
+#          uri: lb://gulimall-admin
+#          predicates:
+#            - Path=/api/admin/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: product
+#          uri: lb://gulimall-product
+#          predicates:
+#            - Path=/api/product/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: ware
+#          uri: lb://gulimall-ware
+#          predicates:
+#            - Path=/api/ware/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: util-oss
+#          uri: lb://gulimall-util-oss
+#          predicates:
+#            - Path=/api/util-oss/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: util-es
+#          uri: lb://gulimall-util-es
+#          predicates:
+#            - Path=/api/util-es/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}
+#
+#        - id: service-util
+#          uri: lb://gulimall-service-util
+#          predicates:
+#            - Path=/api/service-util/**
+#          filters:
+#            - RewritePath=/api/(?<segment>.*),/$\{segment}

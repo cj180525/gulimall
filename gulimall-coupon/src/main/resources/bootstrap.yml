@@ -1,0 +1,75 @@
+server:
+  port: 8000
+
+spring:
+  application:
+    name: gulimall-coupon
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      server-addr: 123.60.104.131:8848
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        file-extension: yml
+        namespace: ${spring.profiles.active}
+        shared-configs[0]:
+          data-id: mybatis-plus.yml
+          refresh: true
+        shared-configs[1]:
+          data-id: log4j2.yml
+          refresh: true
+        extension-configs:
+          - data-id: mysql.yml
+            group: COUPON_GROUP # 默认为DEFAULT_GROUP
+            refresh: true
+
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://123.60.104.131:3306/gulimall_cms?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&autoReconnect=true&autoReconnectForPools=true&noAccessToProcedureBodies=true&allowMultiQueries=true&zeroDateTimeBehavior=convertToNull
+#    username: root
+#    password: Wc@123456
+#    hikari:
+#      #      auto-commit: true
+#      #      connection-timeout: 30000
+#      #      connection-test-query: SELECT 1
+#      #      idle-timeout: 600000
+#      max-lifetime: 1800000
+#      maximum-pool-size: 10
+#      minimum-idle: 5
+##      validation-timeout: 5000
+##      pool-name=HikariPool-1
+#
+#mybatis-plus:
+#  #  config-location: classpath:mybatis-config.xml # 读取mybatis配置文件
+#  #  configuration:
+#  #    map-underscore-to-camel-case: true # 开启驼峰映射，注意：配置configuration.map-underscore-to-camel-case则不能配置config-location
+#  mapper-locations: classpath:mapper/*Mapper.xml # 读取mapper文件
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   # 日志
+#  global-config:   # 逻辑删除
+#    db-config:
+#      logic-delete-value: 1 # 逻辑已删除值(默认为 1)
+#      logic-not-delete-value: 0 # 逻辑未删除值(默认为 0)
+#
+#logging:
+#  charset:
+#    console: UTF-8 # 控制台输出的字符集
+#    file: utf-8 # 日志写入文件的字符集
+#  config: classpath:log4j2.xml # Log4J2自定义配置的路径，放置到resources目录下
+#  level:
+#    #    com:
+#    #      test: INFO # 应用程序包的路径
+#    root: INFO
+#    javax.activation: info
+#    org.apache.catalina: INFO
+#    org.apache.commons.beanutils.converters: INFO
+#    org.apache.coyote.http11.Http11Processor: INFO
+#    org.apache.http: INFO
+#    org.apache.tomcat: INFO
+#    org.springframework: INFO

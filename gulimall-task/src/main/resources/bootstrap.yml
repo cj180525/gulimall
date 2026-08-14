@@ -1,0 +1,47 @@
+server:
+  port: 19000
+
+spring:
+  application:
+    name: gulimall-task
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      server-addr: 123.60.104.131:8848
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        file-extension: yml
+        namespace: ${spring.profiles.active}
+        shared-configs[0]:
+          data-id: mybatis-plus.yml
+          refresh: true
+        shared-configs[1]:
+          data-id: log4j2.yml
+          refresh: true
+        extension-configs:
+          - data-id: mysql.yml
+            group: TASK_GROUP
+            refresh: true
+
+xxl:
+  job:
+    accessToken: default_token
+    admin:
+      # xxl-job后台管理界面的地址
+      addresses: http://127.0.0.1:19080/xxl-job-admin
+    executor:
+      # 此执行器的名称
+      appname: first-study
+      # 此执行器的端口
+      port: -1
+      # 此执行器的日志存放路径
+      logpath: alogs/xxl-job/first-study
+      # 此执行器的日志保存时间
+      logretentiondays: 7
+

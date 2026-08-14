@@ -1,0 +1,29 @@
+server.port: 9000
+
+spring:
+  application:
+    name: gulimall-member
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      server-addr: 123.60.104.131:8848
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        file-extension: yml
+        namespace: ${spring.profiles.active}
+        shared-configs[0]:
+          data-id: mybatis-plus.yml
+          refresh: true
+        shared-configs[1]:
+          data-id: log4j2.yml
+          refresh: true
+        extension-configs:
+          - data-id: mysql.yml
+            group: MEMBER_GROUP # 默认为DEFAULT_GROUP
+            refresh: true

@@ -1,0 +1,38 @@
+package com.cjmall.gateway.service.impl;
+
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.cjmall.gateway.entity.User;
+import com.cjmall.gateway.mapper.UserMapper;
+import com.cjmall.gateway.service.UserService;
+import org.springframework.stereotype.Service;
+
+/**
+ * 系统用户
+ *
+ * @author cj180
+ * @since 2024-05-13
+ */
+@Service
+public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
+
+//    @Override
+//    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+//        User user = this.findUserByNameOrEmail(username);
+//        if (user == null) {
+//            throw new UsernameNotFoundException("用户名或密码错误!!");
+//        }
+//        return org.springframework.security.core.userdetails.User.withUsername(username)
+//                .password(user.getPassword())
+//                .roles("admin")
+//                .build();
+//    }
+
+    @Override
+    public User findUserByNameOrEmail(String text) {
+        return this.query()
+                .eq("username", text)
+                .or().eq("email", text)
+                .one();
+    }
+
+}

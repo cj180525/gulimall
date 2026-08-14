@@ -1,0 +1,26 @@
+server:
+  port: 13000
+
+spring:
+  application:
+    name: gulimall-util-oss
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      server-addr: 123.60.104.131:8848
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        file-extension: yml
+        namespace: ${spring.profiles.active}
+        shared-configs[0]:
+          data-id: log4j2.yml
+          refresh: true
+        extension-configs:
+          - data-id: alicloud-oss.yml
+            refresh: true

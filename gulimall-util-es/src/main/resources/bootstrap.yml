@@ -1,0 +1,70 @@
+server:
+  port: 15000
+
+spring:
+  application:
+    name: gulimall-util-es
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+  cloud:
+    nacos:
+      username: nacos
+      password: nacos
+      server-addr: 123.60.104.131:8848
+      discovery:
+        namespace: ${spring.profiles.active}
+      config:
+        file-extension: yml
+        namespace: ${spring.profiles.active}
+        shared-configs:
+          - data-id: log4j2.yml
+            refresh: true
+          - data-id: es.yml
+            refresh: true
+          - data-id: redis.yml
+            refresh: true
+
+#  devtools:
+#    restart:
+#      # 开启热部署
+#      enabled: true
+#      # 设置哪些资源变动后不触发热部署，会覆盖默认的exclude内容（资源不会触发重启，但会触发实时重新加载）
+#      exclude: WEB-INF/**,static/**
+#      # 监控额外的路径（优先于exclude）
+#      additional-paths: src/main/java
+
+#es:
+#  hosts: localhost:9200  # 多个地址用,分割
+#  name: elastic
+#  password:
+
+##服务追踪
+#  spring.zipkin.base-url=http://192.168.77.130:9411/
+#  #关闭服务发现
+#  spring.zipkin.discovery-client-enabled=false
+#  spring.zipkin.sender.type=web
+#  #配置采样器
+#  spring.sleuth.sampler.probability=1
+
+#    ./alogs/gulimall:
+#      transport:
+#        #配置sentinel dashboard地址
+#        dashboard: localhost:8080
+#
+##开启feign对sentinel的支持
+#feign:
+#  sentinel:
+#    enabled: true
+#  thymeleaf:
+#    cache: false
+#  session:
+#    store-type: redis
+#
+##暴露所有端点
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: '*'
